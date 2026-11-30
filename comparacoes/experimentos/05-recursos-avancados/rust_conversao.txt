@@ -1,0 +1,16 @@
+
+Experimento: Conversão de texto inválido em inteiro
+Linguagem: Rust
+Compilador: rustc 1.100.0
+Edição: 2024
+
+Comando:
+rustc --edition=2024 conversao-rust.rs -o conversao-rust.exe
+
+Execução:
+.\conversao-rust.exe
+
+Saída observada:
+Erro: texto invalido para conversao!
+
+Resultado: compilação e execução bem-sucedidas.

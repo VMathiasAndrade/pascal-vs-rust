@@ -1,66 +1,29 @@
-# Rust — Polimorfismo, Generics, Sobrecarga e Tratamento de Erros
+# Recursos Avançados — Rust
 
-**Responsável:** Integrante 5.
+Esta pasta contém os exemplos desenvolvidos para os tópicos de recursos avançados da comparação entre Pascal ISO 7185 e Rust.
 
-Esta seção reúne os exemplos práticos referentes aos tópicos 26–29, desenvolvidos em Rust, com o objetivo de demonstrar os recursos da linguagem e permitir a comparação com Pascal.
+## Exemplos implementados
 
-## Exemplos desenvolvidos
-
-| Tópico | Arquivo | Propósito |
+| Arquivo | Tema | Descrição |
 |---|---|---|
-| 26 — Polimorfismo | `polimorfismo.rs` | Demonstrar o uso de traits para implementar comportamentos diferentes por meio de uma interface comum. |
-| 27 — Generics | `genericos.rs` | Demonstrar o uso de funções genéricas para trabalhar com diferentes tipos de dados. |
-| 28 — Sobrecarga | `sobrecarga.rs` | Demonstrar a sobrecarga de operadores por meio da trait `Add`, utilizando o operador `+` com números complexos. |
-| 29 — Tratamento de erros | `erros.rs` | Demonstrar o tratamento explícito de erros utilizando `Result`, `Ok`, `Err` e `match`. |
+| `polimorfismo.rs` | Polimorfismo | Uso de traits para definir comportamentos compartilhados por diferentes tipos de figuras geométricas. |
+| `genericos.rs` | Generics | Uso de uma função genérica para comparar valores de diferentes tipos. |
+| `sobrecarga.rs` | Sobrecarga | Implementação da trait `Add` para permitir a soma de números complexos com o operador `+`. |
+| `erros.rs` | Tratamento de erros | Uso de `Result`, `Ok`, `Err` e `match` para representar e tratar possíveis falhas. |
 
-## Ambiente de execução
+## Compilação
 
-- **Linguagem:** Rust
-- **Compilador:** rustc 1.100.0
-- **Edição:** 2024
-
-## Compilação e execução
-
-Os exemplos podem ser compilados e executados individualmente pelo terminal, a partir da pasta `rust/05-recursos-avancados`.
+Os programas foram compilados utilizando Rust 1.100.0, com a edição 2024:
 
 ```powershell
 rustc --edition=2024 polimorfismo.rs -o polimorfismo.exe
-.\polimorfismo.exe
-
 rustc --edition=2024 genericos.rs -o genericos.exe
-.\genericos.exe
-
 rustc --edition=2024 sobrecarga.rs -o sobrecarga.exe
-.\sobrecarga.exe
-
 rustc --edition=2024 erros.rs -o erros.exe
-.\erros.exe
 ```
 
-## Resultados esperados
+## Verificação
 
-**26 — Polimorfismo**
-```text
-Area do circulo: 12.57
-Area do retangulo: 12.00
-```
+Os quatro programas foram compilados e executados localmente com sucesso.
 
-**27 — Generics**
-```text
-Maior inteiro: 20
-Maior real: 5.50
-```
-
-**28 — Sobrecarga**
-```text
-Resultado: 4 + 6i
-```
-
-**29 — Tratamento de erros**
-```text
-Erro: divisao por zero
-```
-
-## Comparação
-
-A análise comparativa dos recursos apresentados está documentada em [`docs/05-recursos-avancados.md`](../../docs/05-recursos-avancados.md).
+Os resultados obtidos foram compatíveis com os resultados esperados para cada exemplo.
