@@ -1,0 +1,8 @@
+Em main (antes): X_GLOBAL = 10
+Em externa (antes do bloco): x = 20, param = 5
+No bloco interno: x (shadowed) = 30, y = 42
+Em externa (apos o bloco): x = 20
+Shadowing com mudanca de tipo (tamanho de "1234"): 4
+Em mostrar_global, X_GLOBAL = 10
+Em main (depois): X_GLOBAL = 10
+exit=0

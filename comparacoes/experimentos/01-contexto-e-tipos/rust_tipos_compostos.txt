@@ -1,0 +1,7 @@
+Array [i32; 4] soma = 34 | media = 8.50
+Tupla: (LP, 2026, true)
+Area circulo = 12.57 | Area retangulo = 12.00
+Sex eh dia util? true
+Sab na intersecao? false
+Sex na intersecao? true
+exit=0

@@ -1,0 +1,16 @@
+
+Experimento: Conversão de texto inválido em inteiro
+Linguagem: Pascal
+Compilador: Free Pascal 3.2.2
+Configuração: -Miso
+
+Comando:
+fpc -Miso conversao-pascal.pas
+
+Execução:
+.\conversao-pascal.exe
+
+Saída observada:
+Erro: texto invalido para conversao!
+
+Resultado: compilação e execução bem-sucedidas.

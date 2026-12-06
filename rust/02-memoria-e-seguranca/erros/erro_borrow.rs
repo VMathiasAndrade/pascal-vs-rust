@@ -1,5 +1,5 @@
 // EXPERIMENTO - DEVE FALHAR AO COMPILAR (erro E0502: borrow mutavel + imutavel)
-// rustc erro_borrow.rs
+// rustc --edition 2024 erro_borrow.rs
 fn main() {
     let mut v = vec![1, 2, 3];
     let primeiro = &v[0]; // referencia imutavel

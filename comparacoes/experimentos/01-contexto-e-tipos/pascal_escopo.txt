@@ -1,0 +1,6 @@
+No programa principal (antes): x global = 10
+Em Externa antes de Interna: x = 20
+Em Interna: x (de Externa) = 20, param = 5, y = 30
+Em MostrarGlobal, x global = 10
+No programa principal (depois): x global = 10
+exit=0

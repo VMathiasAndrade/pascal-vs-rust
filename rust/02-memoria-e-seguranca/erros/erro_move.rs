@@ -1,5 +1,5 @@
 // EXPERIMENTO - DEVE FALHAR AO COMPILAR (erro E0382: use after move)
-// rustc erro_move.rs
+// rustc --edition 2024 erro_move.rs
 fn consome(v: Vec<i32>) -> usize {
     v.len()
 }

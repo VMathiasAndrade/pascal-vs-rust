@@ -1,5 +1,5 @@
 { Topico 12 - Variaveis e constantes em Pascal
-  Compilar: fpc variaveis_constantes.pas }
+  Compilar: fpc -Miso variaveis_constantes.pas }
 program VarConst;
 
 const
