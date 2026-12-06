@@ -1,13 +1,19 @@
 # Exemplo equivalente — Usar memória depois de liberada (Pascal × Rust)
 
 **Tópicos relacionados:** 11 (ponteiros/referências) e 13 (gerenciamento de memória)
-**Responsável:** Integrante 2
+**Responsável:** Rafaella Ferreira
 **Código-fonte completo:** [`pascal/02-memoria-e-seguranca/ponteiro_pendente.pas`](../../pascal/02-memoria-e-seguranca/ponteiro_pendente.pas) · [`rust/02-memoria-e-seguranca/erros/erro_move.rs`](../../rust/02-memoria-e-seguranca/erros/erro_move.rs)
-**Ambiente:** Free Pascal 3.2.2 · rustc 1.75.0 (Ubuntu 24.04) — *atualize com as versões que você usou*
+**Ambiente (padrão do professor):** Pascal clássico (ISO 7185), Free Pascal 3.2.2 (`3.2.2+dfsg-32`) em modo ISO (`-Miso`) · Rust 1.99.1 (`rustc 1.99.1 58cf8f9c3 2026-10-13`), edição 2024, Stable · Linux Mint 22.1 (x86_64)
+**Saídas brutas:** [`experimentos/02-memoria-e-seguranca/`](../experimentos/02-memoria-e-seguranca/)
 
 ## A situação
 
 Um bloco de memória no heap é liberado (ou tem sua posse transferida) e, em seguida, o programa tenta usá-lo de novo. É o erro clássico de *use-after-free* / dupla liberação. A pergunta é: **em que momento a linguagem detecta o problema, e quem é o responsável?**
+
+## Hipóteses
+
+1. **Pascal:** o compilador aceita o código e o erro só aparece (se aparecer) em execução, porque a validade dos ponteiros é responsabilidade do programador.
+2. **Rust:** o compilador rejeita o programa equivalente, porque o ownership torna inválida a variável movida, sem custo em tempo de execução.
 
 ## Código em Pascal
 
@@ -30,18 +36,18 @@ end.
 ```
 
 ```bash
-fpc ponteiro_pendente.pas && ./ponteiro_pendente
+fpc -Miso ponteiro_pendente.pas && ./ponteiro_pendente
 ```
 
 **Resultado observado:** o compilador **aceita** o código sem aviso. Em execução:
 
 ```
-p <> nil ? TRUE
+p <> nil ?  true
 Dispose(q) a seguir (dupla liberacao):
 Runtime error 204 at $0000000000419484
 ```
 
-O programa termina com código de saída 204. O endereço varia de execução para execução. O comportamento exato é **dependente da implementação** (Free Pascal); o Pascal padrão (ISO 7185) trata isso como erro do programa, sem definir o que acontece.
+O programa termina com código de saída 204 (as linhas de endereço que o FPC imprime em seguida variam entre execuções). O comportamento exato é **dependente da implementação** (Free Pascal); o Pascal padrão (ISO 7185) trata isso como erro do programa, sem definir o que acontece. Em modo `-Miso`, o `WriteLn` de um booleano sai com largura fixa (daí o espaço extra antes de `true`).
 
 ## Código equivalente em Rust
 
@@ -58,7 +64,7 @@ fn main() {
 ```
 
 ```bash
-rustc erro_move.rs
+rustc --edition 2024 erro_move.rs
 ```
 
 **Resultado observado:** o compilador **rejeita** o código; nenhum executável é gerado.
@@ -79,7 +85,7 @@ error[E0382]: borrow of moved value: `v`
 
 ## Comparação
 
-| Aspecto | Pascal (FPC 3.2.2) | Rust (1.75.0) |
+| Aspecto | Pascal (FPC 3.2.2, `-Miso`) | Rust (1.99.1, edição 2024) |
 |---|---|---|
 | Mecanismo | `New`/`Dispose` manuais; ponteiros livres | Ownership + move; liberação automática ao sair de escopo |
 | Quando o erro é detectado | Em execução (ou nunca) | Em compilação |
@@ -91,6 +97,14 @@ error[E0382]: borrow of moved value: `v`
 
 - **Pascal:** mecanismo manual e simples (`New`/`Dispose`). A decisão de projeto, nos anos 1970, foi manter a linguagem pequena e fácil de ensinar, sem verificação de uso de ponteiros. *Vantagem:* modelo mental simples e controle direto da memória. *Desvantagem:* o erro passa despercebido pelo compilador e pode causar falhas imprevisíveis em execução (confiabilidade menor). *Trade-off:* simplicidade e liberdade × responsabilidade total do programador.
 - **Rust:** mecanismo de ownership verificado estaticamente. A decisão de projeto foi garantir segurança de memória **sem coletor de lixo**, transferindo a verificação para o compilador. *Vantagem:* a classe inteira de erros de uso-após-liberação é impedida antes de o programa rodar, sem custo em tempo de execução. *Desvantagem:* regras novas a aprender e código às vezes mais verboso ou restrito (por exemplo, é preciso emprestar com `&` ou clonar). *Trade-off:* garantias estáticas × curva de aprendizado e menor flexibilidade em certas estruturas.
+
+## Limitações
+
+- Os dois programas não são idênticos: o Pascal faz dupla liberação por *aliasing*, e o Rust usa o valor depois do *move*. O que se compara é o momento e o responsável pela detecção, não a saída.
+- O erro de execução 204 e os endereços são comportamento do Free Pascal; o padrão ISO 7185 não define o que acontece.
+- Uma única execução em uma máquina (Linux Mint 22.1). O texto das mensagens do compilador pode mudar em outras versões do `rustc`.
+- Experimento restrito a código seguro de Rust; com `unsafe` seria possível reproduzir o erro do Pascal.
+- Experimentos complementares do mesmo bloco (vazamento com `heaptrc` e `erro_borrow.rs`, E0502) estão em `experimentos/02-memoria-e-seguranca/`.
 
 ## Observação
 

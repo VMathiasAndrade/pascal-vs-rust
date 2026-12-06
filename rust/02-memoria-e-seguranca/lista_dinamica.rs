@@ -1,5 +1,5 @@
 // Topicos 11, 12 e 13 - Lista encadeada em Rust com ownership.
-// Compilar: rustc lista_dinamica.rs
+// Compilar: rustc --edition 2024 lista_dinamica.rs
 // Executar: ./lista_dinamica
 
 const MAX_ITENS: i32 = 5; // constante: tipo obrigatorio, avaliada em compilacao

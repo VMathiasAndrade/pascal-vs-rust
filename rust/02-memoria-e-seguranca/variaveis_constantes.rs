@@ -1,5 +1,5 @@
 // Topico 12 - Variaveis e constantes em Rust
-// Compilar: rustc variaveis_constantes.rs
+// Compilar: rustc --edition 2024 variaveis_constantes.rs
 const PI_APROX: f64 = 3.14159; // constante: sempre imutavel, tipo explicito
 
 fn demo(contador: &mut i32) {

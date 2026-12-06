@@ -1,6 +1,6 @@
 { Experimento: ponteiro pendente (dangling) e dupla liberacao em Pascal.
   O compilador aceita o codigo; o comportamento e decidido em execucao.
-  Compilar: fpc ponteiro_pendente.pas
+  Compilar: fpc -Miso ponteiro_pendente.pas
   Executar: ./ponteiro_pendente }
 program PonteiroPendente;
 
