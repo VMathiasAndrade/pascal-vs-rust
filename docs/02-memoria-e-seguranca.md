@@ -6,13 +6,15 @@
 
 ## Ambiente utilizado
 
+Padronização definida pelo professor, usada em todos os experimentos deste documento:
+
 | Item | Versão |
 |---|---|
-| Pascal (implementação) | Free Pascal Compiler (`fpc`) 3.2.2, modo padrão FPC |
-| Rust | `rustc` 1.75.0 (sem dependências externas, sem Cargo) |
-| Sistema | Ubuntu 24.04 |
+| Pascal clássico (ISO 7185) | Free Pascal Compiler (`fpc`) 3.2.2, modo ISO (`-Miso`) |
+| Rust (Stable) | 1.99.1, edição 2024 (compilado com `rustc --edition 2024`, sem dependências externas) |
+| Sistema | Linux Mint 22.1 (base Ubuntu 24.04), kernel 6.8 |
 
-> **Observação importante:** a linguagem Pascal (Wirth, 1970; padronizada na ISO 7185) é diferente do Free Pascal. Recursos como o operador `@`, aritmética de ponteiros (`{$POINTERMATH}`) e a unit `heaptrc` pertencem à **implementação** Free Pascal, não ao Pascal original. Quando algo for específico do FPC, isso é indicado no texto.
+> **Observação importante:** a linguagem Pascal (Wirth, 1970; padronizada na ISO 7185) é diferente do Free Pascal. Recursos como o operador `@`, aritmética de ponteiros (`{$POINTERMATH}`) e a unit `heaptrc` pertencem à **implementação** Free Pascal, não ao Pascal original. Quando algo for específico do FPC, isso é indicado no texto. Os experimentos foram compilados com `-Miso`; a unit `heaptrc` (opção `-gh`) continuou funcionando nesse modo, pois é uma ferramenta de diagnóstico ativada por opção do compilador, não um recurso da linguagem.
 
 ## Como executar
 
@@ -27,17 +29,17 @@ Ou manualmente:
 ```bash
 # Pascal
 cd pascal/02-memoria-e-seguranca
-fpc lista_dinamica.pas && ./lista_dinamica
-fpc variaveis_constantes.pas && ./variaveis_constantes
-fpc ponteiro_pendente.pas && ./ponteiro_pendente     # termina com Runtime error 204 (esperado)
-fpc -gh vazamento.pas && ./vazamento                 # heaptrc acusa 1 bloco não liberado
+fpc -Miso lista_dinamica.pas && ./lista_dinamica
+fpc -Miso variaveis_constantes.pas && ./variaveis_constantes
+fpc -Miso ponteiro_pendente.pas && ./ponteiro_pendente     # termina com Runtime error 204 (esperado)
+fpc -Miso -gh vazamento.pas && ./vazamento                 # heaptrc acusa 1 bloco não liberado
 
 # Rust
 cd ../../rust/02-memoria-e-seguranca
-rustc lista_dinamica.rs && ./lista_dinamica
-rustc variaveis_constantes.rs && ./variaveis_constantes
-rustc erros/erro_move.rs      # ERRO DE COMPILAÇÃO ESPERADO (E0382)
-rustc erros/erro_borrow.rs    # ERRO DE COMPILAÇÃO ESPERADO (E0502)
+rustc --edition 2024 lista_dinamica.rs && ./lista_dinamica
+rustc --edition 2024 variaveis_constantes.rs && ./variaveis_constantes
+rustc --edition 2024 erros/erro_move.rs      # ERRO DE COMPILAÇÃO ESPERADO (E0382)
+rustc --edition 2024 erros/erro_borrow.rs    # ERRO DE COMPILAÇÃO ESPERADO (E0502)
 ```
 
 > Os arquivos em `rust/02-memoria-e-seguranca/erros/` são **intencionalmente inválidos**. Falhar na compilação é o resultado correto; não são testes aprovados.
@@ -138,7 +140,7 @@ Ambas **evitam coleta de lixo**, o que dá desempenho previsível e controle sob
 - **Quando a solução histórica ainda é interessante:** para programas pequenos, ensino do modelo de máquina (pilha/heap) e controle direto da alocação, o modelo simples de Pascal é transparente e fácil de entender.
 
 ### Evidência experimental
-- `lista_dinamica.pas` e `lista_dinamica.rs` produzem a mesma saída (`50 40 30 20 10` / `Soma = 150`). No Pascal, o laço final com `Dispose` é obrigatório; no Rust, a liberação é inserida pelo compilador.
+- `lista_dinamica.pas` e `lista_dinamica.rs` calculam os mesmos valores (`50 40 30 20 10` e `Soma = 150`), mas a formatação difere: em modo `-Miso`, o `Write` de inteiros usa largura padrão fixa (`         50`), enquanto o `println!` do Rust imprime sem preenchimento (`50`). No Pascal, o laço final com `Dispose` é obrigatório; no Rust, a liberação é inserida pelo compilador.
 - `vazamento.pas` compilado com `-gh`: o programa roda normalmente e o `heaptrc` reporta `1 unfreed memory blocks` ao final (`pascal_vazamento_heaptrc.txt`). Sem `-gh`, nada é reportado.
 - `erro_move.rs`: o compilador rejeita o uso de `v` após ser movido para `consome(v)` (E0382, com sugestão de emprestar ou clonar).
 
