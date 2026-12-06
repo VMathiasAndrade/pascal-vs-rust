@@ -1,0 +1,10 @@
+--- Valores e tipos primitivos ---
+i32: -42 | u64: 1000000 | bool: true | f64: 3.14159
+char ASCII: 'A' (U+0041) | char Unicode: '🦀' (U+1F980)
+--- Representacao definida pela especificacao Rust ---
+size_of::<i32>()  = 4 bytes (faixa -2147483648 ..= 2147483647)
+size_of::<i64>()  = 8 bytes (faixa -9223372036854775808 ..= 9223372036854775807)
+size_of::<f64>()  = 8 bytes (IEEE 754 binary64)
+size_of::<bool>() = 1 byte (0x00=false, 0x01=true; false as u8=0, true as u8=1)
+size_of::<char>() = 4 bytes (sempre USV: 0x0000..=0xD7FF ou 0xE000..=0x10FFFF)
+exit=0

@@ -1,0 +1,5 @@
+Produto: Teclado Mec. (Codigo 101)
+Categoria: P | Em estoque:  true
+Preco unitario: 250.00 | Qtd: 6
+Total final: 1350.00
+exit=0

@@ -1,0 +1,11 @@
+--- Valores e tipos primitivos ---
+integer: -42 | boolean: TRUE | char: A | real: 3.14159
+subfaixa TNota (0..10): 9
+--- Representacao na implementacao Free Pascal (x86_64, modo FPC) ---
+SizeOf(integer) = 2 bytes (faixa -32768 .. 32767)
+SizeOf(LongInt) = 4 bytes (faixa -2147483648 .. 2147483647)
+SizeOf(Int64)   = 8 bytes
+SizeOf(real)    = 8 bytes (IEEE 754)
+SizeOf(boolean) = 1 byte (Ord(false)=0, Ord(true)=1)
+SizeOf(char)    = 1 byte (Ord('A')=65, MaxInt=32767)
+exit=0

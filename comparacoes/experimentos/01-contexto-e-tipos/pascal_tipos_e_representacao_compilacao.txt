@@ -1,0 +1,6 @@
+Free Pascal Compiler version 3.2.2+dfsg-49 [2026/02/27] for x86_64
+Copyright (c) 1993-2021 by Florian Klaempfl and others
+Target OS: Linux for x86-64
+Compiling tipos_e_representacao.pas
+Linking tipos_e_representacao
+35 lines compiled, 0.4 sec

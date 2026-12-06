@@ -1,0 +1,5 @@
+&str "Olá": 4 bytes (UTF-8), 3 escalares Unicode
+String "Rust 2024 🦀": 14 bytes, 11 escalares Unicode, capacidade=14 bytes
+Prefixo (bytes 0..4): "Rust"
+Chars individuais: 'O' 'l' 'á' 
+exit=0
