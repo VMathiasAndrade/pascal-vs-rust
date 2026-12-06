@@ -77,7 +77,7 @@ rustc --edition 2024 erros/erro_borrow.rs    # ERRO DE COMPILAÇÃO ESPERADO (E0
 - **Trade-off:** flexibilidade e simplicidade conceitual (Pascal) × garantias estáticas ao custo de restrições de uso e curva de aprendizado (Rust).
 
 ### Evidência experimental
-- `ponteiro_pendente.pas`: após `Dispose(p)`, `p <> nil` continua `TRUE`; a segunda liberação via `q` faz o programa terminar com `Runtime error 204` (saída: `comparacoes/experimentos/02-memoria-e-seguranca/pascal_ponteiro_pendente.txt`). O compilador aceita o código sem aviso.
+- `ponteiro_pendente.pas`: após `Dispose(p)`, `p <> nil` continua verdadeiro (a saída mostra `true`); a segunda liberação via `q` faz o programa terminar com `Runtime error 204` (saída: `comparacoes/experimentos/02-memoria-e-seguranca/pascal_ponteiro_pendente.txt`). O compilador aceita o código sem aviso.
 - `erro_borrow.rs`: o compilador rejeita com **E0502**, pois `v.push(4)` poderia realocar o vetor e invalidar a referência `primeiro` (saída em `rust_erro_borrow_erro_compilador.txt`).
 
 ---
@@ -105,6 +105,11 @@ rustc --edition 2024 erros/erro_borrow.rs    # ERRO DE COMPILAÇÃO ESPERADO (E0
 - **Confiabilidade:** em Rust, a imutabilidade padrão evita alterações acidentais; em Pascal isso depende da disciplina do programador.
 - **Redigibilidade:** inferência de tipos deixa Rust mais conciso.
 - **Trade-off:** explicitude uniforme e simplicidade (Pascal) × concisão e segurança por padrão ao custo de conceitos extras como `mut` e *shadowing* (Rust).
+
+### Evidência experimental
+- `variaveis_constantes.pas` compila em modo `-Miso` sem erro e imprime `Pascal contador=          1 area=12.57` (saída em `pascal_variaveis_constantes.txt`). O inteiro sai com largura fixa; o real, formatado com `:0:2`, não.
+- `variaveis_constantes.rs` imprime `Rust contador=1 area=12.57` e `x = 10`, mostrando o *shadowing* (`let x = x * 2;`) (saída em `rust_variaveis_constantes.txt`).
+- Limitação: as linhas que provocariam erro (atribuir à constante `PI_APROX` em Pascal e reatribuir `x` imutável em Rust, erro E0384) estão **comentadas** nos códigos e não foram executadas neste experimento. As afirmações do texto sobre esses erros vêm da documentação das linguagens, não de uma execução do grupo.
 
 ---
 
