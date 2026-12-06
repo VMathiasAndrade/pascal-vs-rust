@@ -1,6 +1,6 @@
 { Experimento: vazamento de memoria em Pascal.
   O compilador NAO reclama; so o heaptrc (opcao -gh) acusa em tempo de execucao.
-  Compilar: fpc -gh vazamento.pas
+  Compilar: fpc -Miso -gh vazamento.pas
   Executar: ./vazamento }
 program Vazamento;
 

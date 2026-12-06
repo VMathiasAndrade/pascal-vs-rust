@@ -1,6 +1,6 @@
 { Topicos 11, 12 e 13 - Ponteiros, variaveis/constantes e memoria
   Lista encadeada dinamica em Pascal (alocacao e liberacao MANUAIS).
-  Compilar: fpc lista_dinamica.pas
+  Compilar: fpc -Miso lista_dinamica.pas
   Executar: ./lista_dinamica }
 program ListaDinamica;
 
