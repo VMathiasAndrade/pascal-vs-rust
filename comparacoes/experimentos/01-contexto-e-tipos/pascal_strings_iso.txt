@@ -1,0 +1,5 @@
+String ISO inicial: [Pascal    ]
+a = b ?  true
+Apos mutacao a[1] e a[7]: [pascal!   ]
+Codigos Ord dos 4 primeiros chars: 112 97 115 99 
+exit=0

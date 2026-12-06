@@ -1,0 +1,4 @@
+ShortString: "Pascal" | Length=6 | SizeOf=256
+AnsiString original: "Ola mundo" | Length=9
+AnsiString copia mutada: "ola mundo" | Pos("mundo")=5
+exit=0

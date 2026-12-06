@@ -1,0 +1,6 @@
+Array [1..4] soma = 34 | media = 8.50
+Area circulo = 12.57 | Area retangulo = 12.00
+Sex eh dia util?  true
+Sab esta na intersecao uteis*plantao? false
+Sex esta na intersecao uteis*plantao?  true
+exit=0
