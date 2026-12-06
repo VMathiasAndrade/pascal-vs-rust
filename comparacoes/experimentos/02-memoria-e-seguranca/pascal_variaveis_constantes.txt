@@ -1,2 +1,2 @@
-Pascal contador=1 area=12.57
+Pascal contador=          1 area=12.57
 exit=0
