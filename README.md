@@ -1,23 +1,25 @@
 # Pascal × Rust — Estudo Comparativo de Linguagens de Programação
 
-**Universidade:** Universidade Federal de Viçosa — Campus Florestal
-**Disciplina:** Linguagens de Programação
-**Professor:** Lucas Bragança da Silva
-**Integrantes:** Artur Gil, Leonardo Henrique, Rafaella Pinheiro, Tariky Campos e Vitor Mathias
+**Universidade:** Universidade Federal de Viçosa — Campus Florestal  
+**Disciplina:** Linguagens de Programação  
+**Professor:** Lucas Bragança da Silva  
+**Integrantes:** Artur Gil, Leonardo Henrique, Rafaella Pinheiro, Tariky Campos e Vitor Mathias  
 **Repositório:** https://github.com/VMathiasAndrade/pascal-vs-rust
 
 ---
 
 ## Objetivo e motivação
 
-Comparar como Pascal e Rust organizam programas e tratam **legibilidade**, **segurança** e **confiabilidade**. Pascal enfatiza programação estruturada e clareza; Rust traz verificação de memória por *ownership* e *borrowing*. O estudo investiga as decisões de projeto de cada linguagem, suas vantagens, desvantagens e *trade-offs*.
+Comparar como Pascal e Rust organizam programas e tratam **legibilidade**, **segurança** e **confiabilidade**. Pascal enfatiza a programação estruturada e a clareza; Rust traz mecanismos de segurança de memória por meio de *ownership* e *borrowing*. O estudo investiga as decisões de projeto de cada linguagem, suas vantagens, desvantagens e *trade-offs*.
 
-**Versões analisadas**
+### Versões de referência
 
-Padronização definida pelo professor, a ser usada em todos os experimentos:
+A padronização definida pelo professor estabelece:
 
 - **Pascal:** Pascal clássico (**ISO 7185**), utilizando o compilador **Free Pascal 3.2.2** no modo ISO (`-Miso`).
 - **Rust:** versão **1.99.1**, edição **2024** (Stable).
+
+As versões efetivamente utilizadas em cada experimento estão registradas em `comparacoes/resultados.md`. Eventuais diferenças em relação às versões de referência devem ser consideradas na interpretação dos resultados.
 
 ---
 
@@ -25,24 +27,28 @@ Padronização definida pelo professor, a ser usada em todos os experimentos:
 
 | Item | Versão | Instalação |
 |---|---|---|
-| Sistema operacional | Cada integrante registra o seu no experimento no md referente a sua implementação | — |
-| Pascal clássico (ISO 7185) | Free Pascal 3.2.2, modo ISO (`-Miso`) | Ubuntu/Mint: `sudo apt install fp-compiler` · https://www.freepascal.org/download.html |
-| Rust (Stable) | 1.99.1, edição 2024 | `rustup toolchain install 1.99.1 && rustup default 1.99.1` · https://rustup.rs |
-| Dependências | Nenhuma biblioteca externa | Basta `fpc` e `rustc` nas versões acima |
+| Sistema operacional | Registrado individualmente nos experimentos | — |
+| Pascal clássico (ISO 7185) | Free Pascal 3.2.2, modo ISO (`-Miso`) | Ubuntu/Mint: `sudo apt install fp-compiler` |
+| Rust (Stable) | 1.99.1, edição 2024 | `rustup toolchain install 1.99.1` |
+| Dependências | Nenhuma biblioteca externa | Basta `fpc` e `rustc` nas versões utilizadas |
 
-**Como executar** (ajustar ao caminho real de cada experimento):
+Documentação oficial: [Free Pascal](https://www.freepascal.org/download.html) · [Rust](https://rustup.rs).
 
-````bash
+### Como executar
+
+Ajuste os caminhos conforme o experimento desejado.
+
+```bash
 # Pascal (modo ISO 7185)
-fpc -Miso caminho/exemplo.pas && ./caminho/exemplo
+fpc -Miso caminho/exemplo.pas
+./caminho/exemplo
 
-# Rust
-rustc --edition 2024 caminho/exemplo.rs && ./exemplo
-# ou, em projeto cargo:
-cargo run
-````
+# Rust (versão de referência)
+rustc +1.99.1 --edition 2024 caminho/exemplo.rs
+./exemplo
+```
 
-Em cada experimento, está documentado: caminho, comandos reais de compilação e execução, versões, saída observada e eventuais erros esperados.
+Em cada experimento, devem ser registrados o caminho, os comandos de compilação e execução, as versões utilizadas, a saída observada e eventuais erros esperados.
 
 ---
 
@@ -64,58 +70,43 @@ Em cada experimento, está documentado: caminho, comandos reais de compilação 
 - [Exemplos em Rust](rust/)
 - [Experimentos equivalentes](comparacoes/exemplos-equivalentes/)
 - [Protocolos de experimentos](comparacoes/experimentos/)
-- [Resultados](comparacoes/resultados.md)
+- [Resultados dos experimentos](comparacoes/resultados.md)
 
-**Padrão adotado:** para cada conceito, comparar Pascal e Rust seguindo a cadeia *mecanismo → decisão de projeto → vantagem → desvantagem → trade-off*. Usar exemplos equivalentes e registrar resultados reais.
+**Padrão adotado:** comparar os conceitos seguindo a cadeia *mecanismo → decisão de projeto → vantagem → desvantagem → trade-off*, utilizando exemplos equivalentes e registrando os resultados observados.
 
 ---
 
 ## Síntese e conclusão
 
-- [Três diferenças históricas e trade-offs](docs/comparacao-historica.md)
+- [Três diferenças históricas e seus trade-offs](docs/comparacao-historica.md)
 - [Conclusão e respostas obrigatórias](docs/conclusao.md)
-- [Roteiro oral de 20 minutos](docs/roteiro-apresentacao.md)
 
 ---
 
 ## Apresentação
 
-O seminário deve selecionar comparações relevantes, e não recitar os 29 tópicos. Link deste repositorio está no slide final do tabalho
+O seminário seleciona as comparações mais relevantes do estudo, sem se limitar à apresentação individual dos 29 tópicos. O link do repositório está disponível no slide final da apresentação.
+
 ---
 
 ## Referências
 
-[Fontes e documentação](docs/referencias.md). Cada afirmação técnica deve ser verificada em especificação, manual ou documentação confiável. Ferramentas de IA não são fonte bibliográfica.
+As [fontes e documentações utilizadas](docs/referencias.md) incluem especificações, manuais e documentações oficiais. As afirmações técnicas devem ser fundamentadas em fontes confiáveis. Ferramentas de IA não são fontes bibliográficas.
 
 ---
 
 ## Uso de Inteligência Artificial
 
-Declaração feita com transparência sobre o que foi gerado com apoio de IA e o que foi verificado pelo grupo.
+As ferramentas de IA foram utilizadas como apoio à organização, documentação e revisão do projeto. Seu uso foi registrado de acordo com a participação dos integrantes.
 
 | Ferramenta | Quem usou | Para quê |
 |---|---|---|
 | ChatGPT | Grupo | Organizar a estrutura inicial do repositório, a divisão de temas e os modelos de documentação |
-| Claude (Anthropic) | Rafaella Pinheiro | Revisar e padronizar este README;|
+| Claude (Anthropic) | Rafaella Pinheiro | Revisar e padronizar este README |
+| ChatGPT | Vitor Mathias | Implementação dos códigos em ambas as linguagens |
 
-**O que a IA não fez:** nenhum compilador foi executado pela IA. Todas as saídas registradas em `comparacoes/experimentos/02-memoria-e-seguranca/` vieram da execução real dos programas na maquinas.
 
-**O que o grupo verificou:** as afirmações técnicas devem ser conferidas na ISO 7185, no manual do Free Pascal e na documentação do Rust (ver [referências](docs/referencias.md)); a IA não é fonte bibliográfica. 
 
----
+**Execução e verificação:** as compilações e execuções dos programas foram realizadas pelos integrantes do grupo. Os resultados registrados nos experimentos correspondem às saídas documentadas pelos responsáveis.
 
-## Checklist
-
-- [x] Escolher a versão/dialeto Pascal e registrar ambiente
-- [ ] Documentar os 29 tópicos das duas linguagens
-- [ ] Comparar pelo menos 3 propriedades desejáveis
-- [ ] Incluir exemplos e experimentos reproduzíveis, quando aplicável
-- [ ] Relacionar mecanismo → decisão → vantagem → desvantagem → trade-off
-- [ ] Discutir ao menos 3 diferenças históricas com trade-offs
-- [ ] Preencher conclusão obrigatória, referências e uso de IA
-- [x] Incluir o link do repositório nos slides
-- [ ] Publicar o PDF no PVANet/Moodle
-````
-````
-
-No final há um bloco de código fechado a mais por causa da formatação desta mensagem. Ao copiar, pare no último item do checklist e não inclua as crases.
+**Responsabilidade do grupo:** as afirmações técnicas devem ser conferidas na ISO 7185, no manual do Free Pascal e na documentação do Rust (ver [referências](docs/referencias.md)). A IA não é utilizada como fonte bibliográfica.
