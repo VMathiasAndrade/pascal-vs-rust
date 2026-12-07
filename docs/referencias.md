@@ -12,5 +12,3 @@ Utilizar especificações oficiais, manuais de referência, documentação dos c
 - Wirth, N. *The Programming Language Pascal*. *Acta Informatica*, v. 1, p. 35–63, 1971.
 - Wirth, N. *Algorithms + Data Structures = Programs*. Prentice-Hall, 1976.
 - Sebesta, R. W. *Concepts of Programming Languages* (critérios de avaliação de linguagens, identificadores, escopo e tipos).
-
-Para cada tópico, registrar URL, edição/versão e seção consultada. Não citar IA como fonte bibliográfica.
